@@ -115,13 +115,11 @@ const siteStructuredData = {
     )}
   </head>
 
-  <body class="min-h-screen flex flex-col antialiased">
-    <Header />
-
-    <div class="flex-grow">
-      <slot />
-    </div>
-
-    <Footer />
-  </body>
+  <body class="min-h-screen antialiased">
+  <Header />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+</body>
 </html>
