@@ -1,0 +1,204 @@
+
+---
+import { sanityClient } from '../../lib/sanity';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const authors = await sanityClient.fetch(`
+    *[_type == "author" && defined(slug.current)]{
+      _id,
+      "slug": slug.current
+    }
+  `);
+
+  return authors.map((author: { _id: string; slug: string }) => ({
+    params: { slug: author.slug },
+    props: { authorId: author._id },
+  }));
+}
+
+const { authorId } = Astro.props;
+
+const author = await sanityClient.fetch(
+  `*[_type == "author" && _id == $authorId][0]{
+    _id,
+    name,
+    bio,
+    website,
+    sameAs,
+    "slug": slug.current,
+    "imageUrl": image.asset->url
+  }`,
+  { authorId }
+);
+
+const articles = await sanityClient.fetch(
+  `*[
+    _type == "article" &&
+    authorProfile._ref == $authorId &&
+    defined(slug.current) &&
+    noIndex != true
+  ] | order(publishedAt desc) {
+    title,
+    subtitle,
+    "slug": slug.current,
+    publishedAt,
+    "imageUrl": heroImage.asset->url,
+    category
+  }`,
+  { authorId }
+);
+
+const authorUrl = new URL(
+  Astro.url.pathname,
+  Astro.site
+).href;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${authorUrl}#person`,
+  name: author.name,
+  description: author.bio,
+  url: authorUrl,
+  image: author.imageUrl,
+  sameAs: author.sameAs,
+  worksFor: {
+    '@id': 'https://www.dadinvestor.com.au/#organization',
+  },
+};
+---
+
+<BaseLayout
+  title={`${author.name} – Author at DadInvestor`}
+  description={author.bio || `Read articles by ${author.name} on DadInvestor.`}
+  image={author.imageUrl}
+  imageAlt={author.name}
+  type="website"
+>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <main class="max-w-5xl mx-auto px-6 py-12">
+
+    <!-- Author Profile -->
+    <section class="mb-12">
+      <div class="flex flex-col sm:flex-row gap-8 items-start">
+
+        {author.imageUrl && (
+          <img
+            src={author.imageUrl}
+            alt={author.name}
+            width="180"
+            height="180"
+            class="w-36 h-36 rounded-full object-cover shrink-0"
+          />
+        )}
+
+        <div>
+          <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold mb-2">
+            Author
+          </p>
+
+          <h1 class="text-3xl md:text-4xl font-bold text-[#0F291E] mb-4">
+            {author.name}
+          </h1>
+
+          {author.bio && (
+            <p class="text-slate-600 leading-relaxed whitespace-pre-line">
+              {author.bio}
+            </p>
+          )}
+
+          {author.website && (
+            <a
+              href={author.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block mt-4 text-sm font-semibold text-[#0F291E] hover:underline"
+            >
+              Personal website →
+            </a>
+          )}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Author Articles -->
+    <section>
+      <div class="border-b border-slate-200 pb-4 mb-8">
+        <h2 class="text-2xl font-bold text-[#0F291E]">
+          Articles by {author.name}
+        </h2>
+
+        <p class="text-slate-500 mt-2">
+          {articles.length} published {articles.length === 1 ? 'article' : 'articles'}
+        </p>
+      </div>
+
+      {articles.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          {articles.map((article: any) => (
+            <article class="group">
+
+              {article.imageUrl && (
+                <a href={`/${article.slug}/`}>
+                  <img
+                    src={article.imageUrl}
+                    alt=""
+                    loading="lazy"
+                    class="w-full aspect-video object-cover rounded-xl mb-4"
+                  />
+                </a>
+              )}
+
+              {article.category && (
+                <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2">
+                  {article.category}
+                </p>
+              )}
+
+              <h3 class="text-xl font-bold text-[#0F291E] mb-2">
+                <a
+                  href={`/${article.slug}/`}
+                  class="group-hover:underline"
+                >
+                  {article.title}
+                </a>
+              </h3>
+
+              {article.subtitle && (
+                <p class="text-slate-600 leading-relaxed mb-3">
+                  {article.subtitle}
+                </p>
+              )}
+
+              {article.publishedAt && (
+                <p class="text-sm text-slate-400">
+                  {new Date(article.publishedAt).toLocaleDateString('en-AU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </p>
+              )}
+
+            </article>
+          ))}
+
+        </div>
+      ) : (
+        <p class="text-slate-600">
+          No articles have been published under this author yet.
+        </p>
+      )}
+    </section>
+
+  </main>
+
+</BaseLayout>

@@ -69,6 +69,8 @@ if (!article) {
   return Astro.redirect('/404');
 }
 
+
+
 const portableTextComponents = {
   type: {
     articleImage: ArticleImage,
@@ -98,7 +100,8 @@ const structuredData = {
   author: article.authorProfile
   ? {
       '@type': 'Person',
-      '@id': `https://www.dadinvestor.com.au/authors/${article.authorProfile.slug}/#person`,
+      '@id': `https://www.dadinvestor.com.au/author/${article.authorProfile.slug}/#person`,
+url: `https://www.dadinvestor.com.au/author/${article.authorProfile.slug}/`,
       name: article.authorProfile.name,
       url: article.authorProfile.website,
       image: article.authorProfile.imageUrl,
@@ -217,9 +220,9 @@ const structuredData = {
           </div>
         )}
         
-        {article.authorProfile && (
-  <AuthorBio author={article.authorProfile} />
-)}
+
+
+<AuthorBio author={article.authorProfile} />
 
       </div>
 

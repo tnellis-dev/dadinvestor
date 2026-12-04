@@ -1,0 +1,13 @@
+[35msanity-studio/schemaTypes/index.ts[m[36m:[m[32m131[m[36m:[mexport const [1;31mauthorType[m = defineType({
+[35msanity-studio/schemaTypes/index.ts[m[36m:[m[32m266[m[36m:[m  name: '[1;31mauthorProfile[m',
+[35msanity-studio/schemaTypes/index.ts[m[36m:[m[32m399[m[36m:[m  [1;31mauthorType[m,
+[35msrc/pages/[slug].astro[m[36m:[m[32m10[m[36m:[mimport [1;31mAuthorBio[m from '../components/[1;31mAuthorBio[m.astro';
+[35msrc/pages/[slug].astro[m[36m:[m[32m39[m[36m:[m"[1;31mauthorProfile[m": [1;31mauthorProfile[m->{
+[35msrc/pages/[slug].astro[m[36m:[m[32m98[m[36m:[m  author: article.[1;31mauthorProfile[m
+[35msrc/pages/[slug].astro[m[36m:[m[32m101[m[36m:[m      '@id': `https://www.dadinvestor.com.au/authors/${article.[1;31mauthorProfile[m.slug}/#person`,
+[35msrc/pages/[slug].astro[m[36m:[m[32m102[m[36m:[m      name: article.[1;31mauthorProfile[m.name,
+[35msrc/pages/[slug].astro[m[36m:[m[32m103[m[36m:[m      url: article.[1;31mauthorProfile[m.website,
+[35msrc/pages/[slug].astro[m[36m:[m[32m104[m[36m:[m      image: article.[1;31mauthorProfile[m.imageUrl,
+[35msrc/pages/[slug].astro[m[36m:[m[32m105[m[36m:[m      sameAs: article.[1;31mauthorProfile[m.sameAs,
+[35msrc/pages/[slug].astro[m[36m:[m[32m220[m[36m:[m        {article.[1;31mauthorProfile[m && (
+[35msrc/pages/[slug].astro[m[36m:[m[32m221[m[36m:[m  <[1;31mAuthorBio[m author={article.[1;31mauthorProfile[m} />

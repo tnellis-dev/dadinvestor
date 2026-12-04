@@ -12,10 +12,14 @@ interface Props {
 }
 
 const { author } = Astro.props;
+
+const authorUrl = author?.slug
+  ? `/author/${author.slug}/`
+  : undefined;
 ---
 
-{author && (
-  <section class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+{author?.name && (
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
     <div class="flex flex-col sm:flex-row gap-6 items-start">
 
       {author.imageUrl && (
@@ -35,8 +39,8 @@ const { author } = Astro.props;
         </p>
 
         <h2 class="text-xl font-bold text-[#0F291E] mb-3">
-          {author.website ? (
-            <a href={author.website} class="hover:underline">
+          {authorUrl ? (
+            <a href={authorUrl} class="hover:underline">
               {author.name}
             </a>
           ) : author.name}
@@ -46,6 +50,17 @@ const { author } = Astro.props;
           <p class="text-slate-600 leading-relaxed">
             {author.bio}
           </p>
+        )}
+
+        {author.website && (
+          <a
+            href={author.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block mt-3 text-sm font-semibold text-[#0F291E] hover:underline"
+          >
+            Visit author's website →
+          </a>
         )}
       </div>
 
