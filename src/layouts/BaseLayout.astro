@@ -67,11 +67,19 @@ const siteStructuredData = {
 <html lang="en-AU" class="scroll-smooth">
   
   <head>
+    <meta charset="utf-8" />
+
+    <script is:inline>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KHR4RKZ');
+</script>
     <script
   type="application/ld+json"
   set:html={JSON.stringify(siteStructuredData)}
 />
-    <meta charset="utf-8" />
     
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -115,11 +123,21 @@ const siteStructuredData = {
     )}
   </head>
 
-  <body class="min-h-screen antialiased">
+  <body class="min-h-[100dvh] flex flex-col antialiased">
+    <noscript>
+  <iframe
+    src="https://www.googletagmanager.com/ns.html?id=GTM-KHR4RKZ"
+    height="0"
+    width="0"
+    style="display:none;visibility:hidden"
+  ></iframe>
+</noscript>
   <Header />
-  <main>
+
+  <div class="flex-grow">
     <slot />
-  </main>
+  </div>
+
   <Footer />
 </body>
 </html>
